@@ -8,6 +8,9 @@
     --sia-accent: #d86659;
     --sia-border: #e2e8f0;
     --sia-muted: #526176;
+    --sia-campus-ink: #17382c;
+    --sia-campus-green: #205c43;
+    --sia-campus-gold: #eac675;
 }
 
 html { scroll-behavior: smooth; }
@@ -29,15 +32,15 @@ code { color: #9c3643; font-size: .91em; overflow-wrap: anywhere; }
 }
 .skip-link:focus { top: 1rem; }
 
-.campus-banner { background: #fff; border-bottom: 1px solid var(--sia-border); }
+.campus-banner { background: #fffdf7; border-bottom: 1px solid #e6d8b7; }
 .campus-inner, .nav-inner, .page-shell, .footer-inner { width: min(100%, 1440px); margin-inline: auto; }
 .campus-logo { width: 50px; height: 50px; object-fit: contain; flex: none; }
-.campus-title { color: var(--sia-navy); font-size: .95rem; font-weight: 750; line-height: 1.3; letter-spacing: .015em; }
-.campus-subtitle { color: var(--sia-muted); font-size: .78rem; line-height: 1.4; }
+.campus-title { color: var(--sia-campus-ink); font-size: 1rem; font-weight: 750; line-height: 1.3; }
+.campus-subtitle { color: #4c6057; font-size: .875rem; line-height: 1.4; }
 
-.navbar-sia { background: var(--sia-navy); box-shadow: 0 8px 22px #102f5514; }
+.navbar-sia { background: var(--sia-campus-ink); box-shadow: 0 8px 22px #17382c14; }
 .navbar-sia .navbar-brand { color: #fff; letter-spacing: .02em; }
-.navbar-sia .brand-mark { color: #ffb3a9; font-size: 1.3rem; }
+.navbar-sia .brand-mark { color: var(--sia-campus-gold); font-size: 1.3rem; }
 .navbar-sia .nav-link {
     color: #e5edf7;
     border-radius: .6rem;
@@ -47,7 +50,7 @@ code { color: #9c3643; font-size: .91em; overflow-wrap: anywhere; }
     transition: background-color .15s ease, color .15s ease;
 }
 .navbar-sia .nav-link:hover, .navbar-sia .nav-link:focus-visible { color: #fff; background: #ffffff1e; }
-.navbar-sia .nav-link.active { color: var(--sia-navy); background: #fff; font-weight: 700; }
+.navbar-sia .nav-link.active { color: var(--sia-campus-ink); background: #f6e5bb; font-weight: 700; }
 .navbar-sia .navbar-toggler { border-color: #ffffff70; min-width: 44px; min-height: 44px; }
 .navbar-sia .navbar-toggler:focus { box-shadow: 0 0 0 .2rem #ffffff80; }
 .nav-user { color: #fff; font-size: .87rem; line-height: 1.3; }
@@ -117,20 +120,118 @@ code { color: #9c3643; font-size: .91em; overflow-wrap: anywhere; }
 .ktm-thumb { width: 44px; height: 44px; object-fit: cover; border-radius: 50%; border: 1px solid var(--sia-border); display: inline-flex; align-items: center; justify-content: center; overflow: hidden; background: #edf3fa; }
 .site-footer { background: #fff; border-top: 1px solid var(--sia-border); color: var(--sia-muted); }
 
-/* Halaman masuk memakai gaya yang sama dengan area setelah login. */
-.login-page { background: radial-gradient(circle at 8% 12%, #dcebf8 0, transparent 34%), linear-gradient(145deg, #f7f9fc, #edf3f9); }
-.login-shell { width: min(100%, 1040px); margin: auto; }
-.login-brand { color: var(--sia-navy); }
-.login-brand .campus-logo { width: 62px; height: 62px; }
-.login-layout { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); overflow: hidden; }
-.login-intro { background: var(--sia-navy); color: #fff; padding: clamp(2rem, 5vw, 4rem); display: flex; flex-direction: column; justify-content: center; }
-.login-intro-icon { width: 60px; height: 60px; border-radius: 1rem; background: #ffffff20; color: #ffc0b8; font-size: 1.7rem; display: grid; place-items: center; }
-.login-intro h1 { font-size: clamp(1.85rem, 2.7vw, 2.65rem); letter-spacing: -.03em; line-height: 1.12; }
-.login-intro p { color: #e2ebf6; }
-.login-form-panel { padding: clamp(1.5rem, 4vw, 3.5rem); background: #fff; }
-.login-form-panel h2 { color: var(--sia-navy); font-size: 1.65rem; }
-.login-help { background: #f3f7fb; border: 1px solid #e2eaf3; border-radius: .8rem; }
-.login-note { color: var(--sia-muted); }
+.academic-dashboard-intro {
+    margin-bottom: 1.5rem;
+    padding: clamp(1.15rem, 3vw, 2rem);
+    border: 1px solid #d3e3d7;
+    border-inline-start: 4px solid #b38431;
+    border-radius: .85rem;
+    background: linear-gradient(110deg, #e5f1e8, #f8f4e7);
+    color: #3e574b;
+}
+.academic-dashboard-intro h1, .academic-stat-value, .academic-reports h2 { color: var(--sia-campus-ink); }
+.academic-stat, .academic-reports { padding: clamp(1rem, 2vw, 1.5rem); background: #fff; }
+.academic-stat { gap: 1rem; }
+.academic-stat-label { color: #43594e; font-size: .95rem; font-weight: 600; }
+.academic-stat-value { font-size: clamp(1.65rem, 3vw, 2.3rem); font-weight: 750; line-height: 1.2; }
+.academic-stat-students { background: #e3f1e7; color: #245a41; }
+.academic-stat-registration { background: #f8edcf; color: #70511c; }
+.academic-stat-classes { background: #e4eef7; color: #29557d; }
+.academic-overview .btn-outline-primary {
+    --bs-btn-color: var(--sia-campus-green);
+    --bs-btn-border-color: #779887;
+    --bs-btn-hover-bg: var(--sia-campus-green);
+    --bs-btn-hover-border-color: var(--sia-campus-green);
+    --bs-btn-active-bg: var(--sia-campus-ink);
+    --bs-btn-active-border-color: var(--sia-campus-ink);
+}
+.academic-reports h2 { margin: 0 0 .9rem; font-size: 1.25rem; font-weight: 750; }
+
+.login-page {
+    --login-muted: #4c6057;
+    min-height: 100vh;
+    display: flex;
+    padding: clamp(1rem, 4vw, 3rem);
+    background: radial-gradient(ellipse at 8% 8%, #f8edd4, transparent 55%), #e9f1eb;
+    color: var(--sia-campus-ink);
+}
+.login-shell { width: min(100%, 1000px); margin: auto; }
+.login-layout {
+    display: grid;
+    grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+    border: 1px solid #ccdace;
+    border-radius: 1.25rem;
+    box-shadow: 0 18px 52px #17382c1f;
+    overflow: hidden;
+}
+.login-intro {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2.25rem;
+    padding: clamp(1.65rem, 4vw, 3rem);
+    background: radial-gradient(ellipse at 100% 0%, #2d644f, transparent 75%), #163a2e;
+    color: #fff;
+}
+.login-brand { display: flex; align-items: center; gap: 1rem; }
+.login-logo-tile {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 76px;
+    height: 86px;
+    border-radius: .75rem;
+    background: #fffcf2;
+}
+.login-brand .campus-logo { width: 52px; height: 68px; }
+.login-university { margin: 0; font-weight: 650; line-height: 1.35; }
+.login-intro h1 {
+    margin: 0 0 .9rem;
+    font-family: Georgia, serif;
+    font-size: clamp(2.25rem, 4.5vw, 3.75rem);
+    font-weight: 400;
+    line-height: 1.06;
+    letter-spacing: -.035em;
+}
+.login-intro-copy p { max-width: 32ch; margin: 0; color: #f2d99f; }
+.login-intro-summary {
+    max-width: 34ch;
+    margin: 0;
+    padding-top: 1rem;
+    border-top: 2px solid var(--sia-campus-gold);
+    color: #e5f0e9;
+}
+.login-form-panel { padding: clamp(1.5rem, 4vw, 3rem); background: #fffefb; }
+.login-form-panel:focus-visible { outline: 3px solid var(--sia-campus-green); outline-offset: -5px; }
+.login-form-panel h2 { margin: 0 0 .4rem; font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 750; line-height: 1.2; }
+.login-description, .login-password-help, .login-note { color: var(--login-muted); }
+.login-description { margin: 0; }
+.login-form-panel .form-label { color: var(--sia-campus-ink); }
+.login-form-panel .form-control { min-height: 48px; border-color: #82998b; background: #fff; }
+.login-form-panel .form-control:focus { border-color: var(--sia-campus-green); box-shadow: 0 0 0 .2rem #205c4333; }
+.login-form-panel .form-check-input { border-color: #82998b; }
+.login-form-panel .form-check-input:checked { background-color: var(--sia-campus-green); border-color: var(--sia-campus-green); }
+.login-submit {
+    --bs-btn-bg: var(--sia-campus-green);
+    --bs-btn-border-color: var(--sia-campus-green);
+    --bs-btn-hover-bg: #174734;
+    --bs-btn-hover-border-color: #174734;
+    --bs-btn-active-bg: #123829;
+    --bs-btn-active-border-color: #123829;
+    min-height: 48px;
+}
+.login-password-help { margin: .85rem 0 1.25rem; font-size: .9375rem; }
+.login-help {
+    border: 1px solid #e6d8b7;
+    border-radius: .65rem;
+    background: #faf3e2;
+    font-size: .9375rem;
+}
+.login-help summary { padding: .7rem .9rem; cursor: pointer; font-weight: 650; }
+.login-help summary:focus-visible { outline: 3px solid var(--sia-campus-green); outline-offset: 2px; border-radius: .65rem; }
+.login-help dl { margin: 0; padding: 0 .9rem .8rem; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .25rem .75rem; }
+.login-help dd { margin: 0; }
+.login-note { margin: 1rem 0 0; text-align: center; font-size: .875rem; }
 
 @media (max-width: 1199.98px) {
     .navbar-sia .navbar-collapse { clear: both; padding-top: .8rem; padding-bottom: .45rem; }
@@ -145,8 +246,10 @@ code { color: #9c3643; font-size: .91em; overflow-wrap: anywhere; }
     .page-shell .card.p-4 { padding: 1.3rem !important; }
     .card-header .input-group { max-width: none !important; width: 100%; }
     .login-layout { grid-template-columns: 1fr; }
-    .login-intro { padding: 1.75rem; }
-    .login-intro p { margin-bottom: 0; }
+    .login-intro { gap: 1.25rem; }
+    .login-logo-tile { width: 52px; height: 60px; }
+    .login-brand .campus-logo { width: 34px; height: 45px; }
+    .login-intro h1 { font-size: clamp(1.85rem, 5.5vw, 2.5rem); }
 }
 @media (max-width: 575.98px) {
     .campus-banner { padding-block: .7rem !important; }
@@ -169,7 +272,7 @@ code { color: #9c3643; font-size: .91em; overflow-wrap: anywhere; }
     }
     .table > :not(caption) > * > * { padding: .75rem .6rem; }
     .modal-dialog { margin: .6rem; }
-    .login-intro { display: none; }
+    .login-intro-summary { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
